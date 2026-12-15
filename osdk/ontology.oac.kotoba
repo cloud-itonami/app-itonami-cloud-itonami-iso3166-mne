@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-mne
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.mnemarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-mne")
+  (:iri-base "https://itonami.cloud/ns/mne-market-entry-compliance#")
+
+  (class :mne-market-entry-compliance/ForeignBranchRegistration
+    (:extends [:kotoba/Resource])
+    (:implements [:mne-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :mne-market-entry-compliance/entityId)
+    (:required [:mne-market-entry-compliance/entityId :mne-market-entry-compliance/parentEntityName :mne-market-entry-compliance/parentJurisdictionIso3166 :mne-market-entry-compliance/registrationDate :mne-market-entry-compliance/registrationStatus :mne-market-entry-compliance/missingForeignBranchFlag])
+    (:invariant "A ForeignBranchRegistration with missingForeignBranchFlag=true must have registrationStatus='pending' and cannot participate in any tender u")
+    (:meaning "governs the lifecycle state of a CRPS-registered foreign branch"))
+
+  (class :mne-market-entry-compliance/PublicProcurementTender
+    (:extends [:kotoba/Resource])
+    (:implements [:mne-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :mne-market-entry-compliance/tenderId)
+    (:required [:mne-market-entry-compliance/tenderId :mne-market-entry-compliance/tenderTitle :mne-market-entry-compliance/estimatedValueEur :mne-market-entry-compliance/publicationDate :mne-market-entry-compliance/deadlineDate :mne-market-entry-compliance/procedureType :mne-market-entry-compliance/entityId])
+    (:invariant "A ForeignBranchRegistration may only participate in a PublicProcurementTender if it has at least one satisfied ComplianceObligation linked v")
+    (:meaning "enforces eligibility rules for public procurement participation"))
+
+  (class :mne-market-entry-compliance/ComplianceObligation
+    (:extends [:kotoba/Resource])
+    (:implements [:mne-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :mne-market-entry-compliance/obligationId)
+    (:required [:mne-market-entry-compliance/obligationId :mne-market-entry-compliance/legalBasis :mne-market-entry-compliance/obligationDescription :mne-market-entry-compliance/severity :mne-market-entry-compliance/deadlineDays :mne-market-entry-compliance/isSatisfied :mne-market-entry-compliance/entityId :mne-market-entry-compliance/authorityId])
+    (:invariant "Exactly one MarketEntryPhase with isCurrent=true may exist per registration lifecycle; advancing a phase must set the prior phase's isCurren")
+    (:meaning "manages sequential phase advancement in the market-entry lifecycle"))
+
+  (class :mne-market-entry-compliance/MarketEntryPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:mne-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :mne-market-entry-compliance/phaseId)
+    (:required [:mne-market-entry-compliance/phaseId :mne-market-entry-compliance/phaseName :mne-market-entry-compliance/sequenceOrder :mne-market-entry-compliance/startDate :mne-market-entry-compliance/endDate :mne-market-entry-compliance/isCurrent :mne-market-entry-compliance/authorityId])
+    (:invariant "An AuditLedgerEntry with isImmutable=true must have a non-null payloadHash, and any subsequent modification attempt must be rejected.")
+    (:meaning "ensures tamper-evidence across the compliance audit trail"))
+
+  (class :mne-market-entry-compliance/RegulatoryAuthority
+    (:extends [:kotoba/Resource])
+    (:implements [:mne-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :mne-market-entry-compliance/authorityId)
+    (:required [:mne-market-entry-compliance/authorityId :mne-market-entry-compliance/authorityName :mne-market-entry-compliance/parentMinistry :mne-market-entry-compliance/jurisdictionScope :mne-market-entry-compliance/contactUrl :mne-market-entry-compliance/isActive])
+    (:invariant "A ComplianceObligation with isSatisfied=false and deadlineDays > 0 must have a computed deadline derived from its creation timestamp plus de")
+    (:meaning "tracks statutory deadlines for compliance obligations"))
+
+  (class :mne-market-entry-compliance/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:mne-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :mne-market-entry-compliance/entryId)
+    (:required [:mne-market-entry-compliance/entryId :mne-market-entry-compliance/eventType :mne-market-entry-compliance/eventTimestamp :mne-market-entry-compliance/actorIdentifier :mne-market-entry-compliance/payloadHash :mne-market-entry-compliance/isImmutable :mne-market-entry-compliance/phaseId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit record capturing a compliance-relevant event in the market-entry lifecycle."))
+
+  (relation :mne-market-entry-compliance/hasComplianceObligation
+    (:from :mne-market-entry-compliance/ForeignBranchRegistration)
+    (:to :mne-market-entry-compliance/ComplianceObligation)
+    (:foreign-key :mne-market-entry-compliance/entityId))
+
+  (relation :mne-market-entry-compliance/participatesInTender
+    (:from :mne-market-entry-compliance/ForeignBranchRegistration)
+    (:to :mne-market-entry-compliance/PublicProcurementTender)
+    (:foreign-key :mne-market-entry-compliance/entityId))
+
+  (relation :mne-market-entry-compliance/governsPhase
+    (:from :mne-market-entry-compliance/RegulatoryAuthority)
+    (:to :mne-market-entry-compliance/MarketEntryPhase)
+    (:foreign-key :mne-market-entry-compliance/authorityId))
+
+  (relation :mne-market-entry-compliance/recordsAuditEvent
+    (:from :mne-market-entry-compliance/MarketEntryPhase)
+    (:to :mne-market-entry-compliance/AuditLedgerEntry)
+    (:foreign-key :mne-market-entry-compliance/phaseId))
+
+  (relation :mne-market-entry-compliance/imposesObligationOnPhase
+    (:from :mne-market-entry-compliance/RegulatoryAuthority)
+    (:to :mne-market-entry-compliance/ComplianceObligation)
+    (:foreign-key :mne-market-entry-compliance/authorityId))
+
+  (action :mne-market-entry-compliance/register-foreign-branch
+    (:target :mne-market-entry-compliance/ForeignBranchRegistration)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates CRPS registration of a foreign company's Montenegrin branch, creating a new registration record and triggering initial compliance obligations."))
+
+  (action :mne-market-entry-compliance/submit-bid-to-tender
+    (:target :mne-market-entry-compliance/PublicProcurementTender)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a bid submission by a registered foreign branch against a specific CEJN tender, validating eligibility and creating an audit entry."))
+
+  (action :mne-market-entry-compliance/advance-market-entry-phase
+    (:target :mne-market-entry-compliance/MarketEntryPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions the market-entry lifecycle to the next sequential phase, closing the current phase and opening the next."))
+
+  (action :mne-market-entry-compliance/seal-audit-ledger-entry
+    (:target :mne-market-entry-compliance/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Applies an immutability seal to an audit ledger entry, computing and verifying the payload hash for tamper-evidence."))
+
+  (action :mne-market-entry-compliance/mark-obligation-satisfied
+    (:target :mne-market-entry-compliance/ComplianceObligation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records fulfillment of a compliance obligation, updating the satisfaction flag and generating an audit trail entry."))
+
+)
