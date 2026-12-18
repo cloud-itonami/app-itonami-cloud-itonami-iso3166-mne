@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MarketEntryPhase } from './MarketEntryPhase.js';
-import type { ComplianceObligation } from './ComplianceObligation.js';
+import type { Iso3166MneConceptNode } from './Iso3166MneConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,51 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RegulatoryAuthority {
+export namespace Iso3166MneCrosswalkEdge {
   export type PropertyKeys =
-    | 'authorityId'
-    | 'authorityName'
-    | 'contactUrl'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'jurisdictionScope'
-    | 'parentMinistry'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly obligations: ComplianceObligation.ObjectSet;
-    readonly phases: MarketEntryPhase.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166MneConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AuthorityId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly authorityId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AuthorityName'
+     *   display name: 'ConceptNodeId'
      */
-    readonly authorityName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ContactUrl'
-     */
-    readonly contactUrl: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -82,21 +82,33 @@ export namespace RegulatoryAuthority {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'MappingRelation'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionScope'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly jurisdictionScope: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ParentMinistry'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly parentMinistry: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace RegulatoryAuthority {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RegulatoryAuthority, RegulatoryAuthority.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166MneCrosswalkEdge, Iso3166MneCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegulatoryAuthority.Props = keyof RegulatoryAuthority.Props,
-  > = $Osdk.Instance<RegulatoryAuthority, OPTIONS, K>;
+    K extends keyof Iso3166MneCrosswalkEdge.Props = keyof Iso3166MneCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166MneCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegulatoryAuthority.Props = keyof RegulatoryAuthority.Props,
+    K extends keyof Iso3166MneCrosswalkEdge.Props = keyof Iso3166MneCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RegulatoryAuthority extends $ObjectTypeDefinition {
+export interface Iso3166MneCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RegulatoryAuthority';
-  primaryKeyApiName: 'authorityId';
+  apiName: 'Iso3166MneCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RegulatoryAuthority.ObjectSet;
-    props: RegulatoryAuthority.Props;
-    linksType: RegulatoryAuthority.Links;
-    strictProps: RegulatoryAuthority.StrictProps;
-    requiredProps: 'authorityId';
-    apiName: 'RegulatoryAuthority';
-    description: 'A Montenegrin governmental body with jurisdiction over market-entry or procurement compliance.';
-    displayName: 'Regulatory Authority';
+    objectSet: Iso3166MneCrosswalkEdge.ObjectSet;
+    props: Iso3166MneCrosswalkEdge.Props;
+    linksType: Iso3166MneCrosswalkEdge.Links;
+    strictProps: Iso3166MneCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166MneCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-MNE concepts to external registries.';
+    displayName: 'ISO3166-MNE Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,43 +160,42 @@ export interface RegulatoryAuthority extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      obligations: $ObjectMetadata.Link<ComplianceObligation, true>;
-      phases: $ObjectMetadata.Link<MarketEntryPhase, true>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166MneConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'authorityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AuthorityId'
+       *   display name: 'CanonicalTargetId'
        */
-      authorityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AuthorityName'
+       *   display name: 'ConceptNodeId'
        */
-      authorityName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ContactUrl'
-       */
-      contactUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +217,33 @@ export interface RegulatoryAuthority extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'MappingRelation'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionScope'
+       *   display name: 'OntologyVerificationState'
        */
-      jurisdictionScope: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ParentMinistry'
+       *   display name: 'RepositoryAnchorId'
        */
-      parentMinistry: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface RegulatoryAuthority extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.RegulatoryAuthority';
+    rid: 'ri.Iso3166MneCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'authorityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RegulatoryAuthority = {
+export const Iso3166MneCrosswalkEdge = {
   type: 'object',
-  apiName: 'RegulatoryAuthority',
+  apiName: 'Iso3166MneCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'authorityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RegulatoryAuthority',
+    rid: 'ri.Iso3166MneCrosswalkEdge',
   },
-} satisfies RegulatoryAuthority & { internalDoNotUseMetadata: { rid: string } } as RegulatoryAuthority;
+} satisfies Iso3166MneCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166MneCrosswalkEdge;
